@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@300..700&family=Baloo+2:wght@400..800&family=Plus+Jakarta+Sans:wght@200..800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .shadow-soft {
+    box-shadow: 0 10px 30px -10px rgba(45, 80, 22, 0.08);
+  }
+  .shadow-premium {
+    box-shadow: 0 20px 50px -12px rgba(45, 80, 22, 0.12);
+  }
+}
+
+:root {
+  --mindcare-bg: #F5F3EE; /* Forest Cream */
+}
+
+body {
+  margin: 0;
+  font-family: 'Quicksand', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--mindcare-bg);
+  color: #1A2E0B;
+  overflow: hidden; /* Prevent body scroll, use container scroll */
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Hide scrollbar utility */
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;  /* Chrome, Safari and Opera */
+  }
+}
+
+/* Sidebar & Right Panel scrollbar hiding */
+.sidebar-scroll::-webkit-scrollbar { display: none; }
+.sidebar-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+.right-panel-scroll::-webkit-scrollbar { display: none; }
+.right-panel-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Fredoka', sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D1DBBD;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4A7C2F;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(45, 80, 22, 0.1);
+}
+
+/* Animated Blobs (Forest Themed) */
+.blob {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(74, 124, 47, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+  filter: blur(80px);
+  z-index: -1;
+  animation: blob-float 20s infinite alternate ease-in-out;
+}
+
+@keyframes blob-float {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(100px, 50px) scale(1.2); }
+}
+
+/* Typography Helpers */
+.text-gradient {
+  background: linear-gradient(135deg, #2D5016 0%, #4A7C2F 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Character Style Card */
+.pentol-card {
+  @apply bg-white border border-[rgba(74,124,47,0.1)] rounded-[32px] shadow-soft transition-all duration-300;
+}
+
+.pentol-card:hover {
+  @apply shadow-premium -translate-y-1 border-[rgba(74,124,47,0.2)];
+}
+
+/* Forest Background Animations */
+@keyframes leafFloat {
+  0%, 100% { transform: rotate(var(--rotation)) translateY(0px); }
+  50% { transform: rotate(var(--rotation)) translateY(-8px); }
+}
+
