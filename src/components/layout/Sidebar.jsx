@@ -1,8 +1,9 @@
-import React, { memo } from 'react';
-import { NavLink } from 'react-router-dom';
-import { Home, Brain, BookMarked, BookOpen, BarChart2, TrendingUp, FolderOpen, BookOpenCheck, User, Info } from 'lucide-react';
+import React, { memo, useCallback } from 'react';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { Home, Brain, BookMarked, BookOpen, BarChart2, TrendingUp, FolderOpen, BookOpenCheck, User, Info, LogOut } from 'lucide-react';
 import { motion } from 'framer-motion';
 import logo from '../../assets/logo.png';
+import useAuth from '../../hooks/useAuth';
 
 const NAV_SECTIONS = [
   {
@@ -33,6 +34,14 @@ const NAV_SECTIONS = [
 ];
 
 const Sidebar = memo(function Sidebar() {
+  const navigate = useNavigate();
+  const { logout } = useAuth();
+
+  const handleLogout = useCallback(() => {
+    logout();
+    navigate('/login', { replace: true });
+  }, [logout, navigate]);
+
   return (
     <aside className="hidden md:flex flex-col w-[240px] min-w-[240px] h-screen sticky top-0 left-0 bg-mindcare-forestFloor border-r border-mindcare-forestDeep/5 p-5 z-50 overflow-y-auto sidebar-scroll">
       {/* Logo */}
@@ -88,8 +97,19 @@ const Sidebar = memo(function Sidebar() {
         ))}
       </div>
 
+      {/* Logout / Keluar Button */}
+      <div className="mt-auto pt-4 border-t border-mindcare-forestDeep/10">
+        <button
+          onClick={handleLogout}
+          className="flex w-full items-center gap-2.5 px-3 py-2.5 rounded-xl transition-all duration-200 text-[#3D5A2A] hover:bg-red-50 hover:text-red-600 focus:outline-none"
+        >
+          <LogOut size={18} strokeWidth={2} />
+          <span className="text-[14px] font-medium">Keluar</span>
+        </button>
+      </div>
+
       {/* Footer */}
-      <div className="mt-auto pt-6">
+      <div className="pt-4">
         <p className="text-[9px] text-mindcare-textSecondary font-bold text-center opacity-30 tracking-widest uppercase">
           MindCare v1.0
         </p>

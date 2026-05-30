@@ -36,8 +36,12 @@ export default function QuestionCard({
   onSelect, 
   onNext, 
   onPrevious, 
-  direction 
+  direction,
+  isSubmitting = false
 }) {
+  const [isTransitioning, setIsTransitioning] = React.useState(false);
+  const isDisabled = isSubmitting || isTransitioning;
+
   return (
     <div className="flex flex-col max-w-lg mx-auto w-full px-4 pt-0 h-full">
       {/* Ultra Compact Header */}
@@ -45,7 +49,8 @@ export default function QuestionCard({
         {currentIndex > 0 ? (
           <button 
             onClick={onPrevious}
-            className="flex items-center justify-center w-8 h-8 rounded-full bg-white shadow-sm hover:bg-[#F0F5EC] border border-[rgba(45,80,22,0.1)] text-[#3D5A2A] transition-all"
+            disabled={isDisabled}
+            className="flex items-center justify-center w-8 h-8 rounded-full bg-white shadow-sm hover:bg-[#F0F5EC] border border-[rgba(45,80,22,0.1)] text-[#3D5A2A] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <ChevronLeft size={18} />
           </button>
@@ -92,13 +97,17 @@ export default function QuestionCard({
                   key={opt.value}
                   option={opt}
                   isSelected={selectedValue === opt.value}
+                  disabled={isDisabled}
                   onClick={(val) => {
+                    if (isDisabled) return;
+                    setIsTransitioning(true);
                     if (selectedValue !== val) {
                        onSelect(val);
                     }
                     // Auto-advance smoothly after selection
                     setTimeout(() => {
                       onNext();
+                      setIsTransitioning(false);
                     }, 350);
                   }}
                 />
@@ -123,5 +132,6 @@ QuestionCard.propTypes = {
   onSelect: PropTypes.func.isRequired,
   onNext: PropTypes.func.isRequired,
   onPrevious: PropTypes.func.isRequired,
-  direction: PropTypes.oneOf(['forward', 'backward']).isRequired
+  direction: PropTypes.oneOf(['forward', 'backward']).isRequired,
+  isSubmitting: PropTypes.bool
 };

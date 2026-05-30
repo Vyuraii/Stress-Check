@@ -13,6 +13,7 @@ export default function useStressCheck() {
   const [answers, setAnswers] = useState({});
   const [direction, setDirection] = useState('forward');
   const [result, setResult] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     // Only check for previous completions if we are starting up (at the intro screen).
@@ -42,6 +43,8 @@ export default function useStressCheck() {
   }, [savedResult, savedProgress, currentStep]);
 
   const startCheck = (resume = false) => {
+    if (isSubmitting) return;
+    setIsSubmitting(true);
     if (resume && savedProgress) {
       setAnswers(savedProgress.answers || {});
       setCurrentIndex(savedProgress.currentIndex || 0);
@@ -51,20 +54,28 @@ export default function useStressCheck() {
     }
     setDirection('forward');
     setCurrentStep('question');
+    setTimeout(() => setIsSubmitting(false), 350);
   };
 
   const overrideAndRestart = () => {
+    if (isSubmitting) return;
+    setIsSubmitting(true);
     setAnswers({});
     setCurrentIndex(0);
     setDirection('forward');
     setCurrentStep('question');
+    setTimeout(() => setIsSubmitting(false), 350);
   };
 
   const showResult = () => {
+    if (isSubmitting) return;
+    setIsSubmitting(true);
     setCurrentStep('result');
+    setTimeout(() => setIsSubmitting(false), 350);
   };
 
   const selectAnswer = (questionId, value) => {
+    if (isSubmitting) return;
     const newAnswers = { ...answers, [questionId]: value };
     setAnswers(newAnswers);
     
@@ -77,30 +88,45 @@ export default function useStressCheck() {
   };
 
   const goNext = () => {
+    if (isSubmitting) return;
+    setIsSubmitting(true);
     if (currentIndex < 9) {
       setDirection('forward');
       setCurrentIndex(prev => prev + 1);
       
       // Update progress with new index
       setSavedProgress(prev => prev ? { ...prev, currentIndex: currentIndex + 1 } : null);
+      setTimeout(() => {
+        setIsSubmitting(false);
+      }, 350);
     } else {
       submitCheck();
     }
   };
 
   const goPrevious = () => {
+    if (isSubmitting) return;
+    setIsSubmitting(true);
     if (currentIndex > 0) {
       setDirection('backward');
       setCurrentIndex(prev => prev - 1);
       
       // Update progress with new index
       setSavedProgress(prev => prev ? { ...prev, currentIndex: currentIndex - 1 } : null);
+      setTimeout(() => {
+        setIsSubmitting(false);
+      }, 350);
+    } else {
+      setIsSubmitting(false);
     }
   };
 
   const submitCheck = () => {
     // Defensive check: ensure they actually answered something
-    if (Object.keys(answers).length === 0) return;
+    if (Object.keys(answers).length === 0) {
+      setIsSubmitting(false);
+      return;
+    }
 
     const calculated = calculateStressScore(answers);
     setResult({ ...calculated, answers });
@@ -123,6 +149,10 @@ export default function useStressCheck() {
       type: 'ADD_TO_HISTORY',
       payload: completedSession
     });
+    
+    setTimeout(() => {
+      setIsSubmitting(false);
+    }, 500);
   };
 
   return {
@@ -138,6 +168,7 @@ export default function useStressCheck() {
     selectAnswer,
     goNext,
     goPrevious,
-    submitCheck
+    submitCheck,
+    isSubmitting
   };
 }

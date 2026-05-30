@@ -126,7 +126,7 @@ export default function RegisterPage() {
   }, []);
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-[#F5F0E8] relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center py-12 px-4 bg-[#F5F0E8] relative overflow-y-auto">
       <div className="absolute top-16 right-16 text-6xl opacity-10 pointer-events-none select-none">🌿</div>
       <div className="absolute bottom-16 left-16 text-6xl opacity-10 pointer-events-none select-none">🍃</div>
 
@@ -134,7 +134,7 @@ export default function RegisterPage() {
         initial={{ opacity: 0, y: 20, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.4 }}
-        className="w-full max-w-[440px] bg-white rounded-3xl shadow-[0_8px_40px_rgba(45,80,22,0.1)] p-10"
+        className="w-full max-w-[440px] bg-white rounded-3xl shadow-[0_8px_40px_rgba(45,80,22,0.1)] p-10 pb-16"
       >
         <div className="flex justify-center mb-6">
           <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center p-2 shadow-sm border-2 border-[rgba(45,80,22,0.1)]">

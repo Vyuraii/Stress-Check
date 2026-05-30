@@ -19,7 +19,8 @@ export default function StressCheck() {
     showResult,
     selectAnswer,
     goNext,
-    goPrevious
+    goPrevious,
+    isSubmitting
   } = useStressCheck();
 
   return (
@@ -49,6 +50,7 @@ export default function StressCheck() {
           onNext={goNext}
           onPrevious={goPrevious}
           direction={direction}
+          isSubmitting={isSubmitting}
         />
       )}
       
